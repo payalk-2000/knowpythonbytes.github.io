@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KnowPythonBytes | CT & AI Learning Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">KnowPythonBytes</div>
+    <div class="brand-sub">CBSE 2026–27 • Classes 3 to 8 • CT & AI Interactive Hub</div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Navigation Sidebar -->
+    <aside class="sidebar">
+      <h3>Select Class</h3>
+      <div class="class-picker" id="class-picker">
+        <button class="btn-class active" onclick="selectClass(3)">Class 3</button>
+        <button class="btn-class" onclick="selectClass(4)">Class 4</button>
+        <button class="btn-class" onclick="selectClass(5)">Class 5</button>
+        <button class="btn-class" onclick="selectClass(6)">Class 6</button>
+        <button class="btn-class" onclick="selectClass(7)">Class 7</button>
+        <button class="btn-class" onclick="selectClass(8)">Class 8</button>
+      </div>
+
+      <div class="chapter-picker">
+        <h3>Chapters</h3>
+        <div id="chapter-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="content-area">
+      <div class="header-card">
+        <span class="badge" id="class-badge">Class 3</span>
+        <h1 id="chapter-heading">Loading...</h1>
+        <p id="chapter-summary">Select a chapter to begin exploring concepts and exercises.</p>
+      </div>
+
+      <!-- Video & Explanation Section -->
+      <section class="grid-split">
+        <div class="card">
+          <h2>Concept Explanation & Video</h2>
+          <p class="section-desc">Watch the chapter breakdown before attempting the practical activities.</p>
+          <div class="video-container">
+            <iframe id="video-frame" src="" title="Lesson Video" allowfullscreen></iframe>
+          </div>
+          <div id="lesson-text" class="text-content"></div>
+        </div>
+
+        <!-- Simulator Sandbox Section -->
+        <div class="card">
+          <h2>Interactive Simulator</h2>
+          <p class="section-desc">Test your understanding dynamically in real time.</p>
+          <div id="simulator-container" class="sim-wrapper"></div>
+        </div>
+      </section>
+
+      <!-- Practice Activities Section -->
+      <section class="card">
+        <h2>Interactive Practice & Quizzes</h2>
+        <p class="section-desc">Solve the interactive puzzles below based on this chapter's mathematical & logical concepts.</p>
+        
+        <div class="quiz-nav">
+          <button class="tab-btn active" onclick="switchQuizTab('anagram')">🔤 Anagram</button>
+          <button class="tab-btn" onclick="switchQuizTab('mcq')">❓ MCQ</button>
+          <button class="tab-btn" onclick="switchQuizTab('match')">🔗 Match Following</button>
+          <button class="tab-btn" onclick="switchQuizTab('drag')">🧩 Drag & Drop</button>
+        </div>
+
+        <div id="quiz-workspace" class="quiz-area">
+          <!-- Active activity gets rendered here dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    &copy; 2026 KnowPythonBytes — Aligned with KVS, CBSE & NEP 2026–27 Guidelines
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
