@@ -1,0 +1,71 @@
+:root {
+  --primary: #1e40af;
+  --primary-light: #eff6ff;
+  --accent: #10b981;
+  --accent-dark: #059669;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+header { background: var(--primary); color: white; padding: 1.25rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.brand-title { font-size: 1.6rem; font-weight: 700; }
+.brand-sub { font-size: 0.85rem; opacity: 0.9; margin-top: 0.2rem; }
+
+.app-layout { display: flex; max-width: 1400px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; gap: 1.5rem; flex: 1; }
+
+.sidebar { width: 280px; flex-shrink: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.sidebar h3 { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.6rem; }
+
+.btn-class { width: 100%; text-align: left; padding: 0.5rem 0.75rem; margin-bottom: 0.3rem; border: 1px solid transparent; border-radius: 6px; background: none; cursor: pointer; font-weight: 500; }
+.btn-class:hover { background: var(--primary-light); color: var(--primary); }
+.btn-class.active { background: var(--primary); color: white; }
+
+.chapter-picker { margin-top: 1.2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.chap-item { padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.9rem; cursor: pointer; color: var(--text-muted); margin-bottom: 0.25rem; }
+.chap-item:hover { background: var(--primary-light); color: var(--primary); }
+.chap-item.active { background: #dbeafe; color: var(--primary); font-weight: 600; }
+
+.content-area { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
+
+.badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.4rem; }
+.section-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+.grid-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 900px) { .app-layout { flex-direction: column; } .sidebar { width: 100%; } .grid-split { grid-template-columns: 1fr; } }
+
+.video-container { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; background: #000; margin-bottom: 1rem; }
+.video-container iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:0; }
+
+.sim-wrapper { background: #f1f5f9; border: 2px dashed var(--border); border-radius: 8px; min-height: 250px; padding: 1rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+/* Interactive Activity Controls */
+.quiz-nav { display: flex; gap: 0.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.tab-btn { padding: 0.4rem 0.8rem; border: none; background: #e2e8f0; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.tab-btn.active { background: var(--primary); color: white; }
+
+.quiz-area { min-height: 180px; }
+
+/* Anagram / Input styling */
+.input-box { padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; width: 220px; font-size: 1rem; }
+.btn-action { background: var(--accent); color: white; border: none; padding: 0.55rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; margin-left: 0.5rem; }
+.btn-action:hover { background: var(--accent-dark); }
+
+/* MCQ styling */
+.mcq-option { display: block; width: 100%; text-align: left; padding: 0.6rem 1rem; margin-bottom: 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: white; cursor: pointer; }
+.mcq-option:hover { background: var(--primary-light); }
+
+/* Drag & Drop Styling */
+.drag-container { display: flex; gap: 1rem; justify-content: space-between; flex-wrap: wrap; }
+.drag-items, .drop-targets { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 0.5rem; }
+.draggable { background: var(--primary-light); border: 1px solid var(--primary); padding: 0.6rem; border-radius: 6px; cursor: grab; font-weight: 500; text-align: center; }
+.droppable { background: #f8fafc; border: 2px dashed var(--border); padding: 0.8rem; border-radius: 6px; min-height: 50px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted); }
+.droppable.over { border-color: var(--primary); background: #e0e7ff; }
+
+footer { text-align: center; padding: 1rem; background: #fff; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); margin-top: auto; }
